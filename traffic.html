@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart City Information Management - Traffic Updates</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Shared Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      background-color: #004a99;
+      color: white;
+      padding: 20px 0;
+      border-bottom: 4px solid #003366;
+    }
+
+    header h1 {
+      text-align: center;
+      font-size: 28px;
+    }
+
+    nav ul {
+      list-style: none;
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    nav ul li {
+      display: inline-block;
+      margin: 0 15px;
+      position: relative;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffcc00;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: white;
+      color: black;
+      min-width: 180px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      z-index: 1;
+      border-radius: 4px;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px 15px;
+      text-align: left;
+      color: #333;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #f0f0f0;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    #logout-button {
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    #logout-button:hover {
+      background-color: #cc0000;
+    }
+
+    .centered {
+      text-align: center;
+      margin: 30px 0;
+      font-size: 26px;
+      color: #004a99;
+    }
+
+    .service-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 30px;
+    }
+
+    .service-card {
+      background-color: white;
+      border-radius: 8px;
+      width: calc(33.33% - 40px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      overflow: hidden;
+      max-width: 350px;
+      min-width: 250px;
+    }
+
+    .service-card:hover {
+      transform: translateY(5px);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .service-card h3 {
+      padding: 15px 15px 5px;
+      font-size: 20px;
+      color: #003366;
+    }
+
+    .service-card p {
+      padding: 0 15px 15px;
+      font-size: 15px;
+      color: #555;
+    }
+
+    #contact {
+      background-color: #e9eff5;
+      padding: 30px;
+      text-align: center;
+      margin-top: 40px;
+      border-top: 2px solid #ccc;
+    }
+
+    #contact h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    #contact a {
+      color: #004a99;
+      text-decoration: none;
+    }
+
+    #contact a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #003366;
+      color: white;
+      margin-top: 30px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .service-card {
+        width: calc(50% - 30px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .service-card {
+        width: 100%;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (localStorage.getItem('isLoggedIn') !== 'true') {
+        window.location.href = 'login.html';
+      }
+    });
+  </script>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <h1>Smart City Information Management System</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="dropdown">
+            <a href="#">Categories &#9662;</a>
+            <div class="dropdown-content">
+              <a href="city-services.html">City Services</a>
+              <a href="emergency.html">Emergency Contacts</a>
+              <a href="alert.html">Alerts</a>
+              <a href="weather.html">Weather</a>
+              <a href="events.html">Events</a>
+              <a href="traffic.html">Traffic Updates</a>
+              <a href="sustainability.html">Sustainability</a>
+              <a href="transport.html">Transport</a>
+            </div>
+          </li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button id="logout-button">Logout</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="centered">Traffic Updates - Bengaluru</h2>
+    <section class="service-list">
+      <div class="service-card">
+        <img src="https://imagesvs.oneindia.com/webp/img/2023/10/bengaluru-traffic-1696318158.jpg" alt="Traffic Jam" />
+        <h3>Current Traffic Jams</h3>
+        <p>Live updates on major traffic congestions in Bengaluru city.</p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://imagesvs.oneindia.com/webp/img/2024/11/bengalurutrafficalert-1731960077.jpg" alt="Road Closures" />
+        <h3>Road Closures</h3>
+        <p>Information on scheduled road closures and detours due to construction or events.</p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://www.kalingatv.com/wp-content/uploads/2025/01/accident-in-delhi.jpg" alt="Accident Alerts" />
+        <h3>Accident Alerts</h3>
+        <p>Real-time alerts about accidents impacting traffic flow.</p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://media.assettype.com/deccanherald/2024-01/f4153061-dd8d-43f3-a43d-8104bdd5e1f9/file7tjfnch7mpf1lkm66hiz.jpg?w=1200&h=675&auto=format%2Ccompress&fit=max&enlarge=true" alt="Public Transport" />
+        <h3>Public Transport Updates</h3>
+        <p>Delays and route changes in buses, metro, and other transit systems.</p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://i.ytimg.com/vi/PemV0UZoeQo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAy2vHeM3dhKTbnhJOKY5Zo8iaNeA" alt="Traffic Cameras" />
+        <h3>Live Traffic Cameras</h3>
+        <p>Access live feed from key traffic cameras across the city.</p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://www.hindustantimes.com/ht-img/img/2024/10/09/1600x900/The-VAC-system-will-be-part-of-the-Integrated-Comm_1719170218816_1728471991571.jpg" alt="Traffic Management" />
+        <h3>Traffic Management Tips</h3>
+        <p>Stay informed about best routes, peak hour timings, and safety tips.</p>
+      </div>
+    </section>
+  </main>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>If you have any queries or need assistance, please feel free to contact us.</p>
+    <p>Email: <a href="mailto:support@smartcity.com">support@smartcity.com</a></p>
+    <p>Phone: +1-234-567-890</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2024 Smart City Information Management. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("logout-button").addEventListener("click", function () {
+      localStorage.removeItem('isLoggedIn');
+      alert("You have been logged out.");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>
